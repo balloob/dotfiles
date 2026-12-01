@@ -99,7 +99,10 @@ Read every comment on the PR.
 
 ## Flaky tests
 
-If you find a flaky test in a repository that we work on, start a new session to fix it. That session opens a PR that fixes the flaky test. Always open this PR, also in repositories where other work stays on a fork without a PR. The PR description links to the CI log where the test was flaky. Continue with your current task.
+If you find a flaky test in a repository that we work on, start a new session for it and continue with your current task. In that session, search the upstream repository for an open PR that addresses the same failure.
+
+- If you find one, review it against the CI log. If the fix is sound and the PR is ready to merge, merge it using any available connector with merge rights.
+- If no such PR is open, fix the test and open a PR, even in repositories where other work stays on a fork. Link to the CI log in the PR description.
 
 ## Screenshots from a fork
 
