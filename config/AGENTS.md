@@ -30,13 +30,22 @@ Do not describe the previous code, removed behavior, or the change itself.
 
 ## Other instructions
 
-When you start work, always check out the main branch and `git pull`. If the repository is a fork, also make sure the fork is up to date with upstream.
+When you start work, always check out the main branch in the main checkout and `git pull`. If the repository is a fork, also make sure the fork is up to date with upstream. Then create a worktree for the thread, as described in "Worktrees".
 
 If the folder doesn't have the dev environment set up, set it up. `uv` (Python packages) and mise (runtimes and other CLI tools) are always available.
 
 Use `gh` CLI to interact with GitHub. I'm @balloob and @balloobbot on GitHub.
 
 In Markdown rendered on GitHub (PR descriptions, comments, issues, etc.), a single newline is rendered as an actual line break. This is off-spec from standard Markdown. So do NOT hard-wrap text to a column width in GitHub Markdown; let paragraphs flow on a single line and only insert newlines where you genuinely want a line break.
+
+## Worktrees
+
+Always work in a git worktree. Each thread gets its own worktree. Keep the main checkout on the default branch. Use it only to update the default branch and to create worktrees.
+
+- At the start of a thread that works in a repository, create a worktree on a new branch from the updated default branch. In T3 Code, when the project root is the repository, use `t3_worktree_handoff`. Otherwise, run `git worktree add` and put the worktree next to the main checkout as `<repo>-<topic>`.
+- Before you settle a thread, remove its worktree. Run `git worktree remove <path>` from the main checkout. Keep the branch. Remove only the worktree that this thread created.
+- Remove a worktree only when all its work is committed and pushed. If it has uncommitted or unpushed changes, ask me before you settle.
+- When a settled thread gets new work, create a new worktree at the same path, so the thread finds it again. Use `git worktree add <path> <branch>` to continue the branch. If its PR merged or the branch is gone, start a new branch from the updated default branch.
 
 ## Sharing HTML output
 
