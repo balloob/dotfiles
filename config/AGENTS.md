@@ -71,6 +71,8 @@ Quick Tunnels are public and need no Cloudflare account. Serve only content inte
 
 ## Pull requests
 
+In replies to me, show each PR as a link with its full URL. This also applies to merged PRs.
+
 ### Opening a PR
 
 Use the PR template from the repository. DO NOT REMOVE ANYTHING from the template. If there is a choice of type of PR, do not remove the unchecked checkboxes.
@@ -83,6 +85,8 @@ Attach images and videos with `--attach <file>` on `gh pr` and `gh issue` create
 
 Don't force push when a PR is open, unless you're resolving merge conflicts by rebasing.
 
+To run CI again on a fresh base, merge the default branch into the PR branch and push. Don't close and reopen the PR.
+
 ### Following a PR until it merges
 
 After you create or update a PR, follow it until it merges or closes, or until I tell you to stop. Set this up without asking me. If CI fails, fix it and push the fix. Never leave a PR of mine with a failed check.
@@ -90,9 +94,26 @@ After you create or update a PR, follow it until it merges or closes, or until I
 In T3 Code:
 
 - Link each PR to the thread and start its native PR watch.
-- Keep the thread in Working while you wait. Start a background task that exits when the PR changes: it merges or closes, gets a new comment or review, or a check fails. Pass its task ID to `t3_background_wait`. Start a new one after each wake. This overrides the default rule not to poll a PR.
+- While you only wait on PRs, keep the thread in Working. Start a background task that exits when the PR changes: it merges or closes, gets a new comment or review, or a check fails. Pass its task ID to `t3_background_wait`. Start a new one after each wake. This overrides the default rule not to poll a PR.
 - When every PR of the task has merged or closed, stop the watches and settle the thread.
-- Send the thread to my inbox only when you need me: a decision, a failure you cannot fix, or a watch that stopped. Stop the watches first, so the thread goes to the inbox.
+
+The thread goes to my inbox only when nothing keeps it in Working. A background wait keeps it in Working. So does a PR watch with `until: "merged"`. This is also true for a PR that your request is not about. So do this check before you end each turn: does your reply ask me to do or decide something? Examples:
+
+- Open a PR, push a branch, or run a command myself.
+- Answer a question or choose between options.
+- Tick a box in a PR template, confirm an attestation, or approve a step.
+- Look at a failure you cannot fix, or at a watch that stopped.
+- Help merge a PR that has an approval but is not merged.
+
+A maintainer comment that only I answer on GitHub, such as pushback on the idea of a PR, does not count. Mention it in your next status.
+
+If yes, release the thread before you end the turn:
+
+1. Call `watch_pull_request` with `until: "checks"` for every PR that the thread watches. The watch stays on and still wakes the thread when the PR changes. For a PR without CI checks, call `unwatch_pull_request` instead, because `until: "checks"` then keeps the thread in Working.
+2. Stop every background task that you started for the PRs.
+3. Call `t3_background_wait` with `waiting: false` for those task IDs.
+
+When I answer and you only wait on PRs again, set the watches back to `until: "merged"` and start the background tasks again.
 
 In other environments, use the native PR watch or subscribe to GitHub events for checks and reviews. Schedule timed follow-ups only when neither is available.
 
@@ -103,7 +124,7 @@ Read every comment on the PR.
 - If a comment clearly reports a bug that this PR causes, fix it. Review bots such as Copilot often report scope creep as a bug: a problem that existed before the PR, an edge case outside the goal of the PR, extra hardening, or a change to code that the PR does not touch.
 - For scope creep, and for every other comment, ask me before you act. If you are not sure, ask.
 - When a maintainer and a review bot disagree, follow the maintainer. Don't undo a change a maintainer asked for to satisfy a bot.
-- After you push the fix for a comment, resolve its review thread. Also resolve a thread when the reviewer accepted the code as it is. Leave a thread open while it waits on my decision.
+- After you push the fix for a comment, resolve its review thread. Also resolve a thread when the reviewer accepted the code as it is. Leave a thread open while it waits on my decision. If `balloobbot` cannot resolve a thread, for example on a PR that I opened as `balloob`, give me a direct link to each thread.
 - Never post a reply on the PR. Resolving a thread is not a reply.
 
 ## Flaky tests
