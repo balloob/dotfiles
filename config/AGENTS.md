@@ -96,7 +96,7 @@ In T3 Code:
 - Link each PR to the thread and start its native PR watch.
 - While you only wait on PRs, keep the thread in Working. Start a background task that exits when a PR changes: it merges or closes, gets a new comment or review, or a check fails. Pass its task ID to `t3_background_wait`. Start a new one after each wake. This overrides the default rule not to poll a PR.
 - Check at most once every 2 minutes. Use one background task and one request for all PRs of the thread, for example one GraphQL query with an alias for each PR. All threads share the rate limit of `balloobbot`.
-- When every PR of the task has merged or closed, stop the watches and settle the thread.
+- When every PR of the task has merged or closed, stop the watches. Then look for follow-up work before you settle the thread. Examples: a maintainer asks for more work in the PR discussion, a reviewer asks for a follow-up PR, or you told me that you would do something after the merge. If you find follow-up work, do it or ask me. Settle the thread only when no work is left.
 
 The thread goes to my inbox only when nothing keeps it in Working. A PR watch keeps it in Working. So does a background task that you passed to `t3_background_wait`. A background task that you did not pass to it does not. This is also true for a PR that your request is not about. So do this check before you end each turn: does your reply ask me to do or decide something? Examples:
 
