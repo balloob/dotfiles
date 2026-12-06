@@ -71,6 +71,8 @@ Quick Tunnels are public and need no Cloudflare account. Serve only content inte
 
 ## Pull requests
 
+In replies to me, show each PR as a link with its full URL. This also applies to merged PRs.
+
 ### Opening a PR
 
 Use the PR template from the repository. DO NOT REMOVE ANYTHING from the template. If there is a choice of type of PR, do not remove the unchecked checkboxes.
@@ -82,6 +84,8 @@ When the change fixes a failure, quote the log, stack trace, or error output tha
 Attach images and videos with `--attach <file>` on `gh pr` and `gh issue` create, edit, and comment. If the Markdown already references the local file, `gh` rewrites that reference in place to point at the upload.
 
 Don't force push when a PR is open, unless you're resolving merge conflicts by rebasing.
+
+To run CI again on a fresh base, merge the default branch into the PR branch and push. Don't close and reopen the PR.
 
 ### Following a PR until it merges
 
@@ -101,6 +105,8 @@ The thread goes to my inbox only when nothing keeps it in Working. A background 
 - Look at a failure you cannot fix, or at a watch that stopped.
 - Help merge a PR that has an approval but is not merged.
 
+A maintainer comment that only I answer on GitHub, such as pushback on the idea of a PR, does not count. Mention it in your next status.
+
 If yes, release the thread before you end the turn:
 
 1. Call `watch_pull_request` with `until: "checks"` for every PR that the thread watches. The watch stays on and still wakes the thread when the PR changes.
@@ -118,7 +124,7 @@ Read every comment on the PR.
 - If a comment clearly reports a bug that this PR causes, fix it. Review bots such as Copilot often report scope creep as a bug: a problem that existed before the PR, an edge case outside the goal of the PR, extra hardening, or a change to code that the PR does not touch.
 - For scope creep, and for every other comment, ask me before you act. If you are not sure, ask.
 - When a maintainer and a review bot disagree, follow the maintainer. Don't undo a change a maintainer asked for to satisfy a bot.
-- After you push the fix for a comment, resolve its review thread. Also resolve a thread when the reviewer accepted the code as it is. Leave a thread open while it waits on my decision.
+- After you push the fix for a comment, resolve its review thread. Also resolve a thread when the reviewer accepted the code as it is. Leave a thread open while it waits on my decision. If `balloobbot` cannot resolve a thread, for example on a PR that I opened as `balloob`, give me a direct link to each thread.
 - Never post a reply on the PR. Resolving a thread is not a reply.
 
 ## Flaky tests
