@@ -93,7 +93,7 @@ In T3 Code:
 - While you only wait on PRs, keep the thread in Working. Start a background task that exits when the PR changes: it merges or closes, gets a new comment or review, or a check fails. Pass its task ID to `t3_background_wait`. Start a new one after each wake. This overrides the default rule not to poll a PR.
 - When every PR of the task has merged or closed, stop the watches and settle the thread.
 
-The thread goes to my inbox only when nothing keeps it in Working. Each PR watch and each background wait keeps it in Working, also for a PR that your request is not about. So do this check before you end each turn: does your reply ask me to do or decide something? Examples:
+The thread goes to my inbox only when nothing keeps it in Working. A background wait keeps it in Working. So does a PR watch with `until: "merged"`. This is also true for a PR that your request is not about. So do this check before you end each turn: does your reply ask me to do or decide something? Examples:
 
 - Open a PR, push a branch, or run a command myself.
 - Answer a question or choose between options.
@@ -103,11 +103,11 @@ The thread goes to my inbox only when nothing keeps it in Working. Each PR watch
 
 If yes, release the thread before you end the turn:
 
-1. Call `unwatch_pull_request` for every PR that the thread watches.
+1. Call `watch_pull_request` with `until: "checks"` for every PR that the thread watches. The watch stays on and still wakes the thread when the PR changes.
 2. Stop every background task that you started for the PRs.
 3. Call `t3_background_wait` with `waiting: false` for those task IDs.
 
-When I answer, start the watches and the background tasks again for each PR that is still open.
+When I answer and you only wait on PRs again, set the watches back to `until: "merged"` and start the background tasks again.
 
 In other environments, use the native PR watch or subscribe to GitHub events for checks and reviews. Schedule timed follow-ups only when neither is available.
 
