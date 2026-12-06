@@ -109,7 +109,7 @@ A maintainer comment that only I answer on GitHub, such as pushback on the idea 
 
 If yes, release the thread before you end the turn:
 
-1. Call `watch_pull_request` with `until: "checks"` for every PR that the thread watches. The watch stays on and still wakes the thread when the PR changes.
+1. Call `watch_pull_request` with `until: "checks"` for every PR that the thread watches. The watch stays on and still wakes the thread when the PR changes. For a PR without CI checks, call `unwatch_pull_request` instead, because `until: "checks"` then keeps the thread in Working.
 2. Stop every background task that you started for the PRs.
 3. Call `t3_background_wait` with `waiting: false` for those task IDs.
 
